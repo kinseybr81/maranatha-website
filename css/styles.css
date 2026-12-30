@@ -2512,3 +2512,50 @@ img {
 .contact-safety-notice strong {
     color: #0b2d5b;
 }
+/* MBF mobile menu. Append once at the end of css/styles.css. */
+@media (max-width: 1500px) {
+    .site-header .header-content {
+        min-width: 0;
+    }
+
+    .site-header .menu-wrapper {
+        position: relative;
+        width: 100%;
+        min-width: 0;
+    }
+
+    .site-header .menu-wrapper .main-nav {
+        top: 100%;
+        left: 0;
+        right: auto;
+        box-sizing: border-box;
+        width: min(100%, 24rem);
+        min-width: 0;
+        max-height: 60vh;
+        max-height: 60dvh;
+        overflow-y: auto;
+    }
+
+    .site-header .main-nav .dropdown {
+        min-width: 0;
+    }
+
+    .site-header .main-nav a,
+    .site-header .main-nav .dropdown-toggle {
+        box-sizing: border-box;
+        width: 100%;
+        min-height: 44px;
+        padding: 0.65rem 1rem;
+        text-align: left;
+        white-space: normal;
+        overflow-wrap: anywhere;
+    }
+
+    .site-header .main-nav .dropdown a {
+        padding-left: 2rem;
+    }
+
+    .site-header .main-nav .has-dropdown:not(.open) > .dropdown {
+        display: none;
+    }
+}
