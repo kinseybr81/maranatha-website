@@ -697,7 +697,7 @@ img {
 	text-align: center;
 }
 
-.featured-slider {
+.featured-slider, .mbf-rotation {
 	position: relative;
 	width: min(90%, 850px);
 	margin-inline: auto;
@@ -3047,3 +3047,8 @@ img {
     #announcements-events .container { width:92%; }
     :is(#announcements-events,.cms-listing-page) .announcements-events-grid { grid-template-columns:1fr; }
 }
+
+/* MBF TEST 6W.1 */
+.featured[hidden],.welcome[hidden],.church-life[hidden],.mbf-rotation [hidden]{display:none!important}
+.mbf-rotation .featured-slide img {height:100%;object-fit:contain}
+.mbf-rotation :focus-visible{outline:3px solid #ffcb57;outline-offset:3px}
