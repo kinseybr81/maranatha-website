@@ -154,7 +154,9 @@ export async function loadHomepageCms(doc, fetchFn = fetch, endpoint = CMS_V2_PU
       headers: { Accept: 'application/json' }
     });
     if (!response.ok) throw new Error('CMS public feed unavailable.');
-    const items = eligiblePublicItems(await response.json());
+    // Homepage shows announcements chosen for it (ids ending .P are page-only).
+    const items = eligiblePublicItems(await response.json())
+      .filter((item) => item.type === 'Announcement' && !item.id.endsWith('.P'));
     if (items.length === 0) return { success: true, count: 0 };
 
     const fragment = doc.createDocumentFragment();

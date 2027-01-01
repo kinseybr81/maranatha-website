@@ -39,7 +39,8 @@ export async function loadCmsEventsPage(doc, fetchFn = fetch, endpoint = CMS_V2_
     }
 
     const events = items.filter(item => item.type === 'Event');
-    const announcements = items.filter(item => item.type === 'Announcement');
+    // Ids ending .H were chosen for the homepage only.
+    const announcements = items.filter(item => item.type === 'Announcement' && !item.id.endsWith('.H'));
     // Build all nodes before revealing either section.
     const eventCards = doc.createDocumentFragment();
     const announcementCards = doc.createDocumentFragment();
