@@ -14,7 +14,7 @@
 	<meta name="description" content="Maranatha Baptist Fellowship in Topeka, Kansas.">
 	
 	<link rel="stylesheet" href="css/styles.css?v=6w1">
-<style id="mbf-photos-6w71">
+<style id="mbf-photos-6w72">
 .mbf-filter{position:absolute;pointer-events:none}
 .mbf-portrait,.welcome .welcome-image{
  position:relative;isolation:isolate;overflow:hidden;aspect-ratio:6/5;
@@ -36,15 +36,15 @@
 
 
 .church-life-card{min-width:0;overflow-wrap:anywhere}
-/* MBF 6W.7.1 | Reserve the photo area even before the image loads. */
+/* MBF 6W.7.2 | Reserve the photo area even before the image loads. */
 .church-life-card > .church-life-image,
 .church-life-card > .mbf-portrait{
  display:block;flex:none;align-self:center;width:100%;height:auto;
  aspect-ratio:16/9;overflow:hidden;border-radius:12px;margin:0 auto 18px;
- background:#113947;object-fit:contain;object-position:center;
+ background:#113947;object-fit:cover;object-position:center;
 }
 .church-life-card > .church-life-image{filter:url(#mbf-crisp)}
-.church-life-card > .mbf-portrait > .church-life-image{margin:0}
+.church-life-card > .mbf-portrait > .church-life-image{margin:0;object-fit:cover;object-position:center}
 .church-life-card > h3{margin-top:0}
 .welcome .welcome-image{height:auto;width:100%;min-width:0;align-self:center}
 .welcome .welcome-content{min-width:0;overflow-wrap:anywhere}
@@ -66,7 +66,7 @@ function mbfPortraitLoaded(event){
  if(!frame||!frame.matches('.welcome-image,.mbf-portrait'))return;
  const prior=frame.querySelector('.mbf-matte');
  if(prior)prior.remove();
- if(!picture.naturalHeight||Math.abs(picture.naturalWidth/picture.naturalHeight-(picture.classList.contains('church-life-image')?16/9:1.2))<.01)return;
+ if(picture.classList.contains('church-life-image')||!picture.naturalHeight||Math.abs(picture.naturalWidth/picture.naturalHeight-1.2)<.01)return;
  const fill=document.createElement('img');
  fill.className='mbf-matte';fill.alt='';fill.setAttribute('aria-hidden','true');fill.draggable=false;
  fill.src=picture.currentSrc||picture.src;frame.append(fill);
