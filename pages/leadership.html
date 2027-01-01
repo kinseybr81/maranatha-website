@@ -30,10 +30,6 @@
  position:absolute;inset:0;display:block;width:100%;height:100%;object-position:center;
  object-fit:contain;filter:url(#mbf-crisp);border-radius:0;
 }
-.mbf-portrait>img.mbf-matte,.leadership-section .leadership-photo>img.mbf-matte{
- z-index:-1;object-fit:cover;filter:blur(15px) saturate(.78);transform:scale(1.26);
- opacity:.74;pointer-events:none;user-select:none
-}
 
 .leadership-section .leadership-photo{width:min(100%,300px);max-width:300px;margin-inline:auto;align-self:center}
 .leadership-section .leadership-content{overflow-wrap:anywhere}
@@ -48,27 +44,11 @@
 @media(max-width:600px){
  .leadership-section .leadership-photo{width:min(100%,240px)}
 }
-@media print{.leadership-photo .mbf-matte{display:none}}
 </style>
 </head>
 
 <body>
 <svg xmlns="http://www.w3.org/2000/svg" width="0" height="0" aria-hidden="true" focusable="false" class="mbf-filter"><defs><filter id="mbf-crisp" color-interpolation-filters="sRGB" x="0%" y="0%" width="100%" height="100%"><feConvolveMatrix order="3" kernelMatrix="0 -1 0 -1 16 -1 0 -1 0" divisor="12" edgeMode="duplicate" preserveAlpha="true"/></filter></defs></svg>
-<script>
-function mbfPortraitLoaded(event){
- const picture=event.target;
- if(picture.tagName!=='IMG'||picture.classList.contains('mbf-matte'))return;
- const frame=picture.parentElement;
- if(!frame||!frame.matches('.leadership-photo,.mbf-portrait'))return;
- const prior=frame.querySelector('.mbf-matte');
- if(prior)prior.remove();
- if(!picture.naturalHeight||Math.abs(picture.naturalWidth/picture.naturalHeight-1.2)<.01)return;
- const fill=document.createElement('img');
- fill.className='mbf-matte';fill.alt='';fill.setAttribute('aria-hidden','true');fill.draggable=false;
- fill.src=picture.currentSrc||picture.src;frame.append(fill);
-}
-document.addEventListener('load',mbfPortraitLoaded,true);
-</script>
 	<header class="site-header">
 		<div class="container">
 
