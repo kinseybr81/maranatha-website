@@ -6,7 +6,8 @@
 import {
     CMS_V2_PUBLIC_URL,
     churchToday,
-    eligiblePublicItems
+    eligiblePublicItems,
+    eventTime
 } from "./cms-public-feed.js";
 
 const CALENDAR_TIMEZONE = "America/Chicago";
@@ -145,6 +146,10 @@ function calendarEventDateLabel(event) {
         minute: "2-digit"
     }).format(new Date(event.eventStart));
 
+    if (!event.eventEnd && startTime === "12:00 AM") {
+        return `${calendarDisplayDate(range.start)} · All day`;
+    }
+
     if (!event.eventEnd) {
         return `${calendarDisplayDate(range.start)} · ` +
                `${startTime} Central`;
@@ -169,17 +174,27 @@ function calendarTextElement(tag, className, value) {
     return element;
 }
 
+function calendarEventLink(event, className, key) {
+    const link = document.createElement("a");
+    link.className = className;
+    link.href = `events.html#event-${encodeURIComponent(event.id)}`;
+    const time = eventTime(event.eventStart);
+    const firstDay = calendarEventRange(event).start === key;
+    link.textContent = firstDay && time !== "12:00 AM" ? `${time} ${event.title}` : event.title;
+    return link;
+}
+
 function calendarEventDetails(event) {
     const article = document.createElement("article");
     article.className = "cms-calendar-event";
 
-    article.append(
-        calendarTextElement(
-            "h3",
-            "cms-calendar-event-title",
-            event.title
-        )
-    );
+    const heading = document.createElement("h3");
+    heading.className = "cms-calendar-event-title";
+    const link = document.createElement("a");
+    link.href = `events.html#event-${encodeURIComponent(event.id)}`;
+    link.textContent = event.title;
+    heading.append(link);
+    article.append(heading);
 
     article.append(
         calendarTextElement(
@@ -246,80 +261,38 @@ function renderCmsCalendar(state) {
     for (const [key, events] of indexedEvents) {
         const day = Number(key.slice(-2));
 
-        const button = document.createElement("button");
-        button.type = "button";
+        // The cell holds a day button plus one link per event (links cannot sit inside a button).
+        const cell = document.createElement("div");
+        cell.className = "cms-calendar-day";
+        if (key === today) cell.classList.add("is-today");
+        if (key === selectedKey) cell.classList.add("is-selected");
+        if (events.length > 0) cell.classList.add("has-events");
 
-        button.className = "cms-calendar-day";
-
-        if (key === today) {
-            button.classList.add("is-today");
-        }
-
-        if (key === selectedKey) {
-            button.classList.add("is-selected");
-        }
-
-        if (events.length > 0) {
-            button.classList.add("has-events");
-        }
-
-        button.setAttribute(
-            "aria-label",
-            `${calendarDisplayDate(key)}, ` +
-            `${events.length} ` +
-            (events.length === 1 ? "event" : "events")
-        );
-
-        button.setAttribute(
-            "aria-pressed",
-            String(key === selectedKey)
-        );
-
-        button.append(
-            calendarTextElement(
-                "span",
-                "cms-calendar-day-number",
-                String(day)
-            )
-        );
+        const pick = document.createElement("button");
+        pick.type = "button";
+        pick.className = "cms-calendar-day-pick";
+        pick.setAttribute("aria-label",
+            `${calendarDisplayDate(key)}, ${events.length} ` +
+            (events.length === 1 ? "event" : "events"));
+        pick.setAttribute("aria-pressed", String(key === selectedKey));
+        pick.append(calendarTextElement("span", "cms-calendar-day-number", String(day)));
+        cell.append(pick);
 
         if (events.length > 0) {
-            button.append(
-                calendarTextElement(
-                    "span",
-                    "cms-calendar-event-count",
-                    `${events.length} ` +
-                    (events.length === 1 ? "event" : "events")
-                )
-            );
-
-            for (const event of events.slice(0, 2)) {
-                button.append(
-                    calendarTextElement(
-                        "span",
-                        "cms-calendar-event-chip",
-                        event.title
-                    )
-                );
-            }
-
-            if (events.length > 2) {
-                button.append(
-                    calendarTextElement(
-                        "span",
-                        "cms-calendar-overflow",
-                        `+${events.length - 2} more`
-                    )
-                );
+            cell.append(calendarTextElement("span", "cms-calendar-event-count",
+                `${events.length} ` + (events.length === 1 ? "event" : "events")));
+            for (const event of events) {
+                cell.append(calendarEventLink(event, "cms-calendar-event-chip", key));
             }
         }
 
-        button.addEventListener("click", () => {
+        cell.addEventListener("click", (click) => {
+            if (click.target.closest("a")) return;
             state.selectedKey = key;
             renderCmsCalendar(state);
         });
 
-        fragment.append(button);
+        fragment.append(cell);
     }
 
     grid.replaceChildren(fragment);

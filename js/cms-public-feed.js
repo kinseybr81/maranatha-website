@@ -70,14 +70,23 @@ export function eligiblePublicItems(feed, today = churchToday()) {
   return items.sort((a, b) => Number(b.featured) - Number(a.featured));
 }
 
+export function eventTime(value) {
+  return new Intl.DateTimeFormat('en-US', {
+    timeZone: CHURCH_TIMEZONE, hour: 'numeric', minute: '2-digit'
+  }).format(new Date(value));
+}
+
 function eventLabel(item) {
   if (item.type === 'Event' && item.eventStart) {
-    const date = new Date(item.eventStart);
-    return new Intl.DateTimeFormat('en-US', {
-      timeZone: CHURCH_TIMEZONE,
-      year: 'numeric', month: 'long', day: 'numeric',
-      hour: 'numeric', minute: '2-digit'
-    }).format(date) + ' CT';
+    const day = (value) => new Intl.DateTimeFormat('en-US', {
+      timeZone: CHURCH_TIMEZONE, weekday: 'short', year: 'numeric', month: 'long', day: 'numeric'
+    }).format(new Date(value));
+    const first = day(item.eventStart);
+    const last = item.eventEnd ? day(item.eventEnd) : first;
+    if (first !== last) return `${first} – ${last}`;
+    const start = eventTime(item.eventStart);
+    if (!item.eventEnd) return start === '12:00 AM' ? first : `${first} · ${start}`;
+    return `${first} · ${start}–${eventTime(item.eventEnd)}`;
   }
   return item.type === 'Announcement' ? 'Announcement' : 'Event';
 }
@@ -86,6 +95,7 @@ export function createCmsCard(doc, item) {
   // Only use textContent. Do not interpolate untrusted CMS content as HTML.
   const article = doc.createElement('article');
   article.className = 'announcement-card';
+  if (item.type === 'Event') article.id = `event-${item.id}`;
 
   const body = doc.createElement('div');
   body.className = 'announcement-card-content';
@@ -122,6 +132,7 @@ export function createCmsCard(doc, item) {
   row.append(description);
   body.append(type, heading, row);
   if (item.type !== 'Event' || !item.eventStart) date.textContent = (item.location || '').trim();
+  else date.textContent = eventLabel(item) + (item.location ? ` — ${item.location}` : '');
   if (date.textContent) body.append(date);
   article.append(body);
   return article;

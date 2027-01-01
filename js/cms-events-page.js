@@ -53,6 +53,13 @@ export async function loadCmsEventsPage(doc, fetchFn = fetch, endpoint = CMS_V2_
     eventSection.hidden = false;
     announcementSection.hidden = false;
     status.hidden = true;
+    // A calendar link ends in #event-<id>: bring that event into view and outline it.
+    const hash = doc.defaultView?.location.hash.slice(1);
+    const linked = hash ? doc.getElementById(decodeURIComponent(hash)) : null;
+    if (linked) {
+      linked.classList.add('is-linked');
+      linked.scrollIntoView({ block: 'center' });
+    }
     return { success: true, events: events.length, announcements: announcements.length };
   } catch {
     eventGrid.replaceChildren();
