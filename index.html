@@ -14,9 +14,57 @@
 	<meta name="description" content="Maranatha Baptist Fellowship in Topeka, Kansas.">
 	
 	<link rel="stylesheet" href="css/styles.css?v=6w1">
+<style id="mbf-photos-6w7">
+.mbf-filter{position:absolute;pointer-events:none}
+.mbf-portrait,.welcome .welcome-image{
+ position:relative;isolation:isolate;overflow:hidden;aspect-ratio:6/5;
+ background:linear-gradient(130deg,#e1ebe7,#f3efe5);border-radius:16px;
+ box-shadow:0 1px 3px #123d3814,0 9px 23px #123d3810;
+}
+.mbf-portrait::after,.welcome .welcome-image::after{
+ content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;
+ box-shadow:inset 0 0 0 1px #123d3824;
+}
+.mbf-portrait>img,.welcome .welcome-image>img{
+ position:absolute;inset:0;display:block;width:100%;height:100%;object-position:center;
+ object-fit:contain;filter:url(#mbf-crisp);border-radius:0;
+}
+.mbf-portrait>img.mbf-matte,.welcome .welcome-image>img.mbf-matte{
+ z-index:-1;object-fit:cover;filter:blur(15px) saturate(.78);transform:scale(1.26);
+ opacity:.74;pointer-events:none;user-select:none
+}
+
+
+.church-life-card{min-width:0;overflow-wrap:anywhere}
+.church-life-card .mbf-portrait{flex:none;width:min(100%,300px);margin:0 auto 1.25rem}
+.welcome .welcome-image{height:auto;width:100%;min-width:0;align-self:center}
+.welcome .welcome-content{min-width:0;overflow-wrap:anywhere}
+@media print{.mbf-matte{display:none!important}}
+</style>
 </head>
 
 <body>
+<svg xmlns="http://www.w3.org/2000/svg" width="0" height="0" aria-hidden="true" focusable="false" class="mbf-filter"><defs><filter id="mbf-crisp" color-interpolation-filters="sRGB" x="0%" y="0%" width="100%" height="100%"><feConvolveMatrix order="3" kernelMatrix="0 -1 0 -1 16 -1 0 -1 0" divisor="12" edgeMode="duplicate" preserveAlpha="true"/></filter></defs></svg>
+<script>
+function mbfPortraitLoaded(event){
+ const picture=event.target;
+ if(picture.tagName!=='IMG'||picture.classList.contains('mbf-matte'))return;
+ if(picture.classList.contains('church-life-image')&&picture.parentElement?.classList.contains('church-life-card')){
+  const holder=document.createElement('div');holder.className='mbf-portrait';
+  picture.before(holder);holder.append(picture);
+ }
+ const frame=picture.parentElement;
+ if(!frame||!frame.matches('.welcome-image,.mbf-portrait'))return;
+ const prior=frame.querySelector('.mbf-matte');
+ if(prior)prior.remove();
+ if(!picture.naturalHeight||Math.abs(picture.naturalWidth/picture.naturalHeight-1.2)<.01)return;
+ const fill=document.createElement('img');
+ fill.className='mbf-matte';fill.alt='';fill.setAttribute('aria-hidden','true');fill.draggable=false;
+ fill.src=picture.currentSrc||picture.src;frame.append(fill);
+}
+document.addEventListener('load',mbfPortraitLoaded,true);
+</script>
+
 	<header class="site-header">
     <div class="container">
 
