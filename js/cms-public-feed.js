@@ -106,7 +106,21 @@ export function createCmsCard(doc, item) {
   date.textContent = eventLabel(item) + (item.location ? ` — ${item.location}` : '');
 
   // MBF: only show real date or location details.
-  body.append(type, heading, description);
+  // Photo (if any) sits beside the text; long text scrolls inside the card.
+  const row = doc.createElement('div');
+  row.className = 'announcement-card-row';
+  if (typeof item.imageUrl === 'string' && item.imageUrl.startsWith('https://')) {
+    const image = doc.createElement('img');
+    image.className = 'announcement-card-thumb';
+    image.alt = '';
+    image.loading = 'lazy';
+    image.onerror = () => image.remove();
+    image.src = item.imageUrl;
+    row.append(image);
+  }
+  description.tabIndex = 0;
+  row.append(description);
+  body.append(type, heading, row);
   if (item.type !== 'Event' || !item.eventStart) date.textContent = (item.location || '').trim();
   if (date.textContent) body.append(date);
   article.append(body);

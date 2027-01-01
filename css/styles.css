@@ -3052,3 +3052,31 @@ img {
 .featured[hidden],.welcome[hidden],.church-life[hidden],.mbf-rotation [hidden]{display:none!important}
 .mbf-rotation .featured-slide img {height:100%;object-fit:contain}
 .mbf-rotation :focus-visible{outline:3px solid #ffcb57;outline-offset:3px}
+
+/* Announcement cards: thumbnail beside the text, long text scrolls */
+.announcement-card-row {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.9rem;
+    margin-bottom: 1rem;
+}
+
+.announcement-card-thumb {
+    flex: 0 0 96px;
+    width: 96px;
+    height: 96px;
+    object-fit: cover;
+    border-radius: 8px;
+}
+
+.announcement-card-row .announcement-card-description {
+    flex: 1;
+    min-width: 0;
+    max-height: 9.6em;
+    overflow-y: auto;
+    margin: 0;
+    padding-right: 0.4rem;
+    white-space: pre-line;
+    overflow-wrap: anywhere;
+    scrollbar-width: thin;
+}
