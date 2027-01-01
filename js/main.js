@@ -1401,3 +1401,18 @@ if (contactForm) {
 		}
 	});
 }
+
+// Staff Login link in the footer of every page.
+(function () {
+	const footer = document.querySelector('.footer-bottom');
+	if (!footer || footer.querySelector('.staff-login')) return;
+	const line = document.createElement('p');
+	const link = document.createElement('a');
+	link.className = 'staff-login';
+	link.href = 'https://mbf-cms-admin-test.mbftopeka.workers.dev/dashboard';
+	link.textContent = 'Staff Login';
+	link.style.color = 'inherit';
+	link.style.textDecoration = 'underline';
+	line.append(link);
+	footer.append(line);
+})();
