@@ -3212,3 +3212,6 @@ a.cms-calendar-event-chip {
 	.site-header .main-nav > ul > li.nav-give > a:hover { background:var(--color-white); }
 }
 @media (max-width:1000px) { .main-nav .dropdown-heading { color:var(--color-white); } }
+/* Readable text: white links on dark boxes, darker small grey text */
+.callout p a, .callout p a:visited { color:var(--color-white); font-weight:700; text-decoration:underline; text-underline-offset:3px; }
+span.optional, .belief-card .belief-card-read-more { color:var(--color-teal-dark); }
