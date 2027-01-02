@@ -3111,3 +3111,50 @@ a.cms-calendar-event-chip {
 @media (max-width: 600px) {
     .cms-calendar-day .cms-calendar-event-count { display: block; }
 }
+
+/* MBF ministry pages */
+.page-hero.has-photo { padding:6.5rem 1rem; background-image:linear-gradient(rgba(5,41,58,.74),rgba(5,41,58,.62)),var(--hero); background-size:cover; background-position:center; }
+.ministry-split { display:grid; grid-template-columns:minmax(0,1.15fr) minmax(0,1fr); gap:3rem; max-width:1000px; margin:0 auto; align-items:center; font-family:Raleway,Arial,sans-serif; }
+.ministry-story h2, .ministry-meet h3 { margin:0 0 1rem; font-family:Cinzel,Georgia,serif; line-height:1.2; }
+.ministry-story h2 { font-size:clamp(1.8rem,3vw,2.5rem); color:var(--color-primary); }
+.ministry-story p { font-size:1.15rem; line-height:1.7; }
+.ministry-ticks, .ministry-meet ul { list-style:none; margin:0; padding:0; }
+.ministry-ticks li { display:flex; gap:.7rem; margin-top:.8rem; font-weight:600; line-height:1.5; }
+.ministry-ticks i { margin-top:.25rem; color:var(--color-teal-dark); }
+.ministry-meet { padding:2rem; border-radius:14px; background:var(--color-primary); color:#fff; border-top:6px solid var(--color-teal-dark); box-shadow:0 12px 30px rgba(5,41,58,.28); }
+.ministry-meet h3 { font-size:1.5rem; color:var(--color-teal-light); }
+.ministry-meet li { display:flex; gap:1rem; align-items:center; padding:1rem 0; border-top:1px solid rgba(213,227,230,.25); }
+.ministry-meet li i { width:1.6rem; flex:none; text-align:center; font-size:1.3rem; color:var(--color-teal-light); }
+.ministry-meet small { display:block; text-transform:uppercase; letter-spacing:.08em; font-size:.75rem; opacity:.75; }
+.ministry-meet strong { font-size:1.15rem; }
+.ministry-meet a { color:#fff; }
+.ministry-badge { display:flex; gap:.6rem; align-items:center; margin:0 0 1.2rem; padding:.8rem 1rem; border-radius:8px; background:#fdf0cf; color:#5a4305; font-weight:700; line-height:1.4; }
+.ministry-tiles { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:1.5rem; max-width:1000px; margin:3rem auto 0; }
+.ministry-tile { padding:2rem 1.5rem; border-radius:12px; background:#fff; text-align:center; box-shadow:0 6px 20px rgba(5,41,58,.12); font-family:Raleway,Arial,sans-serif; line-height:1.6; }
+.ministry-tile i { display:inline-grid; place-items:center; width:3.6rem; height:3.6rem; border-radius:50%; background:var(--color-primary); color:var(--color-teal-light); font-size:1.4rem; }
+.ministry-tile h3 { margin:1rem 0 .5rem; font-family:Cinzel,Georgia,serif; color:var(--color-primary); }
+.ministry-tile p { margin:0; }
+/* Ministry colours */
+.theme-awana { --accent:#f2b705; --accent-ink:#05293a; --band:#123f8c; }
+.theme-youth { --accent:#ff8a1f; --accent-ink:#05293a; --band:#0d6d77; }
+.page-content[class*="theme-"] .ministry-meet { border-top:10px solid var(--accent); }
+.page-content[class*="theme-"] .ministry-meet li i, .page-content[class*="theme-"] .ministry-meet h3 { color:var(--accent); }
+.page-content[class*="theme-"] .ministry-tile { border-bottom:6px solid var(--accent); }
+.page-content[class*="theme-"] .ministry-tile i { background:var(--accent); color:var(--accent-ink); }
+.page-content .ministry-poster { margin-top:3rem; }
+.ministry-shout { max-width:1000px; box-sizing:border-box; margin:3rem auto 0; padding:2rem 1.25rem; border-radius:14px; background:var(--band); color:#fff; text-align:center; font-family:Cinzel,Georgia,serif; font-size:clamp(1.4rem,3vw,2.2rem); line-height:1.4; }
+@media(max-width:760px){ .ministry-split, .ministry-tiles { grid-template-columns:minmax(0,1fr); gap:1.5rem; } .page-hero.has-photo { padding:4.5rem 1rem; } }
+.ministry-photo { display:block; width:100%; max-width:850px; height:auto; margin:0 auto; border-radius:10px; box-shadow:0 6px 20px rgba(5,41,58,.15); }
+.info-cards { display:grid; grid-template-columns:repeat(auto-fit,minmax(260px,1fr)); gap:1.5rem; max-width:1000px; margin:2.5rem auto 0; align-items:stretch; }
+.info-cards .content-card { box-sizing:border-box; max-width:none; text-align:center; overflow-wrap:anywhere; }
+.page-content .callout[hidden] { display:none; }
+.callout .page-button { display:inline-block; margin-top:.5rem; padding:.85rem 1.75rem; border-radius:6px; background:var(--color-teal-light); color:var(--color-primary); font-family:Raleway,Arial,sans-serif; font-weight:700; text-decoration:none; }
+.callout .page-button:hover, .callout .page-button:focus-visible { background:var(--color-white); }
+.ministry-events { max-width:1000px; margin:3rem auto 0; text-align:center; }
+.ministry-events h2 { font-family:Cinzel,Georgia,serif; color:var(--color-primary); }
+.ministry-events .announcements-events-grid { display:flex; flex-wrap:wrap; justify-content:center; text-align:left; }
+.ministry-events .announcement-card { flex:0 1 420px; max-width:100%; }
+.ministry-events .announcements-events-grid:empty { display:none; }
+.video-frame { max-width:1000px; margin:0 auto; aspect-ratio:16/9; }
+.video-frame iframe { width:100%; height:100%; border:0; border-radius:10px; }
+.content-card a { color:var(--color-teal-dark); font-weight:700; overflow-wrap:anywhere; }
