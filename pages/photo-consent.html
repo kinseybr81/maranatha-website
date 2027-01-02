@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	
+	<link rel="preconnect" href="https://fonts.googleapis.com">
+	<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+	<link href="https://fonts.googleapis.com/css2?family=Raleway:wght@400;600;700;800&display=swap" rel="stylesheet">
+	<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@800&display=swap" rel="stylesheet">
+	<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+	<title>Photo &amp; Media Consent | Maranatha Baptist Fellowship</title>
+	
+	<meta name="description" content="Online child photo and media consent form for Maranatha Baptist Fellowship.">
+	
+	<link rel="stylesheet" href="../css/styles.css?v=mbf-forms-1">
+</head>
+
+<body>
+	<header class="site-header">
+		<div class="container">
+
+			<a class="site-logo" href="../index.html">
+				<img
+					src="../Church Photos/Logo5.png"
+					alt="Maranatha Baptist Fellowship"
+				>
+			</a>
+
+        <div class="header-content">
+
+            <div class="header-identity">
+                <h1>Maranatha Baptist Fellowship</h1>
+
+                <p class="header-message">
+                    Know Christ. Grow Together. Go Make Disciples.
+                </p>
+
+                <p class="header-location">
+                    Topeka, Kansas
+                </p>
+            </div>
+
+            <div class="menu-wrapper">
+				<button
+					class="menu-toggle"
+					type="button"
+					aria-expanded="false"
+					aria-controls="main-navigation"
+				>
+					<span class="menu-toggle-icon" aria-hidden="true"></span>
+					<span class="menu-toggle-text">Menu</span>
+				</button>
+				<nav class="main-nav" id="main-navigation" aria-label="Main navigation">
+					<ul>
+						<li><a href="new-here.html">New Here?</a></li>
+						<li class="has-dropdown">
+							<button 
+								class="dropdown-toggle" 
+								type="button"
+								aria-expanded="false"
+							>
+								About
+							</button>
+							<ul class="dropdown">
+								<li><a href="leadership.html">Leadership</a></li>
+								<li><a href="our-beliefs.html">Our Beliefs</a></li>
+								<li><a href="contact.html">Contact Us</a></li>
+							</ul>
+						</li>
+						<li class="has-dropdown adult-ministries-nav">
+							<button 
+								class="dropdown-toggle" 
+								type="button"
+								aria-expanded="false"
+							>
+								Adult Ministries
+							</button>
+							<ul class="dropdown">
+								<li><a href="mens-ministries.html">Men's Ministries</a></li>
+								<li><a href="womens-ministries.html">Women's Ministries</a></li>
+							</ul>
+						</li>
+						<li class="has-dropdown children-youth-nav">
+							<button 
+								class="dropdown-toggle" 
+								type="button"
+								aria-expanded="false"
+							>
+								Children/Youth Ministries
+							</button>
+							<ul class="dropdown">
+								<li><a href="awana.html">AWANA</a></li>
+								<li><a href="youth-group.html">Youth Group</a></li>
+							</ul>
+						</li>
+						<li class="has-dropdown">
+							<button 
+								class="dropdown-toggle" 
+								type="button"
+								aria-expanded="false"
+							>
+								Online Sermons
+							</button>
+							<ul class="dropdown">
+								<li><a href="video-sermons.html">Video Sermons</a></li>
+								<li><a href="mp3-sermons.html">MP3 Sermons</a></li>
+							</ul>
+						</li>
+						<li><a href="devotions.html">Devotions</a></li>
+						<li class="has-dropdown">
+							<button 
+								class="dropdown-toggle" 
+								type="button"
+								aria-expanded="false"
+							>
+								Calendar &amp; Events
+							</button>
+							<ul class="dropdown">
+								<li><a href="calendar.html">Calendar</a></li>
+								<li><a href="events.html">Announcements &amp; Events</a></li>
+							</ul>
+						</li>
+						<li><a href="forms.html">Forms</a></li>
+						<li><a href="give.html">Give</a></li>
+					</ul>
+				</nav>
+			</div>
+		</div>
+	</div>
+</header>
+
+<main>
+    <section class="page-hero">
+        <div class="container">
+            <h1>Child Photo &amp; Media Consent</h1>
+            <p class="page-scripture">Maranatha Baptist Fellowship</p>
+        </div>
+    </section>
+
+    <section class="page-content">
+        <div class="container mbf-form-wrap">
+            <p class="form-intro">MBF occasionally photographs or records church activities, ministries, classes, events, and fellowship gatherings. This form allows a parent or legal guardian to choose whether identifiable images of the child(ren) listed below may be used in MBF's public communications.</p>
+            <aside class="callout" id="form-unavailable" hidden><h3 id="unavailable-title">Online Form Coming Soon</h3><p>Please use the <a href="../forms/photo-media-consent.pdf" target="_blank" rel="noopener">paper form (PDF)</a> and return it to the church.</p></aside>
+            <form class="mbf-form" id="consent-form" hidden>
+                <fieldset><legend>Children covered by this form</legend><div class="form-grid"><label><span>1. Child&rsquo;s full name</span><input type="text" id="child1" maxlength="80" required autocomplete="off"></label><label><span>2. Child&rsquo;s full name</span><input type="text" id="child2" maxlength="80" autocomplete="off"></label><label><span>3. Child&rsquo;s full name</span><input type="text" id="child3" maxlength="80" autocomplete="off"></label><label><span>4. Child&rsquo;s full name</span><input type="text" id="child4" maxlength="80" autocomplete="off"></label><label><span>5. Child&rsquo;s full name</span><input type="text" id="child5" maxlength="80" autocomplete="off"></label><label><span>6. Child&rsquo;s full name</span><input type="text" id="child6" maxlength="80" autocomplete="off"></label></div></fieldset>
+                <fieldset><legend>Parent / Guardian information</legend><div class="form-grid">
+                    <label><span>Parent/Guardian full name</span><input type="text" id="parent" maxlength="80" required autocomplete="name"></label>
+                    <label><span>Phone (optional)</span><input type="tel" id="phone" maxlength="30" autocomplete="tel"></label>
+                    <label><span>Email (optional, to get a copy)</span><input type="email" id="email" maxlength="120" autocomplete="email"></label>
+                    <label><span>Other relationship</span><input type="text" id="other" maxlength="60"></label>
+                </div><p class="form-label">Relationship (check one)</p><div class="tick-row"><label class="tick"><input type="radio" name="relationship" value="Mother" required><span>Mother</span></label><label class="tick"><input type="radio" name="relationship" value="Father" required><span>Father</span></label><label class="tick"><input type="radio" name="relationship" value="Legal Guardian" required><span>Legal Guardian</span></label><label class="tick"><input type="radio" name="relationship" value="Foster/Authorized Caregiver" required><span>Foster/Authorized Caregiver</span></label><label class="tick"><input type="radio" name="relationship" value="Other" required><span>Other</span></label></div></fieldset>
+                <fieldset><legend>Consent choice &ndash; check one</legend><label class="tick choice"><input type="radio" name="consent" value="yes" required><span><strong>I CONSENT</strong>I authorize MBF to photograph and/or record the child(ren) listed above and to use those images or recordings on the MBF website and in other church communications, including social media, printed materials, newsletters, presentations, and ministry promotional materials.</span></label><label class="tick choice"><input type="radio" name="consent" value="no" required><span><strong>I DO NOT CONSENT</strong>I do not authorize MBF to intentionally publish identifiable photographs or recordings of the child(ren) listed above on MBF's public website, social media, printed promotional materials, or similar public communications.</span></label></fieldset>
+                <fieldset><legend>Important information</legend><ul><li>Consent is voluntary. Participation in MBF worship, ministries, classes, or events is not conditioned on granting photo/media permission.</li><li>MBF will use reasonable efforts to honor a do-not-consent selection for intentionally published, identifiable images. Incidental appearance in wide-angle or crowd photographs at public or large-group church events may not always be avoidable.</li><li>MBF will generally avoid identifying a child by full name or publishing other personal information with an image unless separate permission is obtained.</li><li>Once material is published online or distributed, MBF cannot guarantee that third parties will not copy, share, download, or retain it.</li><li>This permission remains in effect until withdrawn in writing or replaced by a newer consent form. Withdrawal applies to future use; previously printed or distributed material may not be retrievable.</li><li>For foster care, shared custody, guardianship, or other special legal arrangements, the signer confirms they have legal authority to make this media-consent decision.</li></ul></fieldset>
+                <fieldset><legend>Authorization</legend><p>By signing below, I certify that I am the parent, legal guardian, or otherwise legally authorized caregiver for the child(ren) listed above; that I have read and understand this form; and that the consent choice selected accurately reflects my decision.</p>
+                    <label class="tick"><input type="checkbox" id="electronic" required><span>I agree to sign this form electronically. I understand I can use the paper form instead.</span></label>
+                    <p class="form-label">Parent/Guardian signature (sign with your finger or mouse)</p>
+                    <canvas id="signature" width="600" height="180" aria-label="Signature box"></canvas>
+                    <button type="button" class="link-button" id="clear-signature">Clear signature</button>
+                    <div class="form-grid">
+                        <label><span>Printed name</span><input type="text" id="printed" maxlength="80" required></label>
+                        <label><span>Best contact method (optional)</span><input type="text" id="contact" maxlength="120"></label>
+                    </div>
+                    <p class="form-note">The date and time are recorded when you send the form.</p>
+                </fieldset>
+                <input type="text" id="website" class="form-trap" tabindex="-1" autocomplete="off" aria-hidden="true">
+                <p class="form-error" id="form-error" role="alert" hidden></p>
+                <button type="submit" class="page-button" id="form-send">Sign and Send</button>
+            </form>
+            <aside class="callout" id="form-done" hidden><h3>Thank You</h3><p id="done-text"></p></aside>
+        </div>
+    </section>
+</main>
+	
+<footer class="site-footer">
+    <div class="container">
+        <div class="footer-grid">
+
+            <div class="footer-about">
+                <h2>Maranatha Baptist Fellowship</h2>
+
+                <p>
+                    Know Christ. Grow Together. Go Make Disciples.
+                </p>
+
+                <p class="footer-motto">
+                    Set Free &bull; Set Apart &bull; To Harvest
+                </p>
+            </div>
+
+            <div class="footer-visit">
+                <h3>Visit Us</h3>
+
+                <address>
+                    4935 SW Burlingame Rd.<br>
+                    Topeka, KS 66609
+                </address>
+
+                <p>
+                    Sunday School &mdash; 9:00 AM<br>
+                    Worship Service &mdash; 10:25 AM
+                </p>
+            </div>
+
+            <div class="footer-contact">
+                <h3>Contact Us</h3>
+
+                <p>
+                    <a href="tel:+17858628810">785-862-8810</a><br>
+                    <a href="mailto:info@mbftopeka.org">info@mbftopeka.org</a>
+                </p>
+            </div>
+
+            <div class="footer-connect">
+                <h3>Connect</h3>
+
+                <ul>
+                    <li>
+                        <a href="https://www.facebook.com/mbftopeka">
+                            <i class="fa-brands fa-facebook" aria-hidden="true"></i>
+							Facebook
+                        </a>
+                    </li>
+
+                    <li>
+                        <a href="https://www.youtube.com/channel/UCDqfZ13zDIUlPIBi_HJVPEg">
+                            <i class="fa-brands fa-youtube" aria-hidden="true"></i>
+							YouTube
+                        </a>
+                    </li>
+                </ul>
+            </div>
+
+        </div>
+
+        <div class="footer-bottom">
+            <p>
+                &copy; <span id="current-year"></span>
+                Maranatha Baptist Fellowship. All rights reserved.
+            </p>
+        </div>
+    </div>
+</footer>
+	<script src="../js/main.js"></script>
+	<script src="../js/mbf-forms-config.js"></script>
+	<script src="../js/mbf-photo-consent.js"></script>
+</body>
+</html>

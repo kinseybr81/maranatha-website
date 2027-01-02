@@ -3160,3 +3160,28 @@ a.cms-calendar-event-chip {
 .content-card a { color:var(--color-teal-dark); font-weight:700; overflow-wrap:anywhere; }
 .page-hero.hero-group { padding-bottom:0; }
 .hero-group-photo { display:block; width:100%; max-width:1200px; height:auto; margin:2.5rem auto 0; border-radius:14px 14px 0 0; }
+
+/* MBF online forms */
+.mbf-form-wrap { max-width:860px; }
+.mbf-form-wrap [hidden] { display:none !important; }
+.form-intro { background:var(--color-teal-light); border:1px solid var(--color-teal-dark); border-radius:10px; padding:1rem 1.25rem; margin:0 0 1.5rem; }
+.mbf-form fieldset { border:0; border-top:2px solid var(--color-primary); margin:0 0 2rem; padding:1rem 0 0; min-width:0; }
+.mbf-form legend { font-weight:800; color:var(--color-primary); text-transform:uppercase; padding-right:.75rem; }
+.mbf-form .form-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:1rem; align-items:end; margin:.5rem 0; }
+.mbf-form .form-grid label { display:flex; flex-direction:column; gap:.3rem; font-weight:700; min-width:0; }
+.mbf-form .form-grid input { width:100%; box-sizing:border-box; height:46px; padding:0 .75rem; font:inherit; font-weight:400; border:1px solid var(--color-secondary); border-radius:8px; }
+.mbf-form .form-label { font-weight:700; margin:1rem 0 .5rem; }
+.mbf-form .tick-row { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:.75rem 1rem; }
+.mbf-form .tick { display:flex; align-items:flex-start; gap:.6rem; cursor:pointer; line-height:1.4; }
+.mbf-form .tick input { flex:none; width:20px; height:20px; margin:0; }
+.mbf-form .choice { border:1px solid var(--color-secondary); border-radius:10px; padding:1rem; margin:.75rem 0 0; }
+.mbf-form .choice strong { display:block; margin-bottom:.25rem; }
+.mbf-form li { margin:0 0 .5rem; }
+.mbf-form canvas { display:block; width:100%; aspect-ratio:600/180; background:#fff; border:2px dashed var(--color-secondary); border-radius:10px; touch-action:none; cursor:crosshair; }
+.mbf-form .link-button { background:none; border:0; padding:.5rem 0; font:inherit; color:var(--color-teal-dark); text-decoration:underline; cursor:pointer; }
+.mbf-form .form-note { color:var(--color-teal-dark); font-size:.9rem; }
+.mbf-form .form-trap { position:absolute; left:-10000px; }
+.mbf-form .form-error { background:#ffeae7; color:#892e20; border-radius:8px; padding:.75rem 1rem; font-weight:700; }
+.mbf-form button.page-button, .content-card a.page-button { display:inline-block; border:0; border-radius:8px; padding:.85rem 1.6rem; background:var(--color-primary); color:var(--color-white); font:inherit; font-weight:700; text-decoration:none; cursor:pointer; }
+.mbf-form button:disabled { opacity:.6; cursor:wait; }
+@media (max-width:640px) { .mbf-form .form-grid, .mbf-form .tick-row { grid-template-columns:1fr; } }
