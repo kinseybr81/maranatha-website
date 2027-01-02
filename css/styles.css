@@ -1605,7 +1605,7 @@ img {
     color: #FF0000;
 }
 
-@media (max-width: 1500px) {
+@media (max-width: 1000px) {
 	
 	.site-header .container {
 		position: relative;
@@ -1929,7 +1929,7 @@ img {
    Responsive Bible Translation Selector
    ========================================= */
 
-@media (max-width: 1500px) {
+@media (max-width: 1000px) {
 
     .site-header .bible-translation-selector {
         position: static;
@@ -2899,7 +2899,7 @@ img {
 }
 
 /* MBF mobile menu. Append once at the end of css/styles.css. */
-@media (max-width: 1500px) {
+@media (max-width: 1000px) {
     .site-header .header-content {
         min-width: 0;
     }
@@ -3185,3 +3185,30 @@ a.cms-calendar-event-chip {
 .mbf-form button.page-button, .content-card a.page-button { display:inline-block; border:0; border-radius:8px; padding:.85rem 1.6rem; background:var(--color-primary); color:var(--color-white); font:inherit; font-weight:700; text-decoration:none; cursor:pointer; }
 .mbf-form button:disabled { opacity:.6; cursor:wait; }
 @media (max-width:640px) { .mbf-form .form-grid, .mbf-form .tick-row { grid-template-columns:1fr; } }
+
+/* MBF menu bar */
+.main-nav .dropdown-heading { padding:.6rem 1rem .2rem; font-family:Raleway,Arial,sans-serif; font-size:.75rem; font-weight:800; letter-spacing:.08em; text-transform:uppercase; color:var(--color-teal-dark); white-space:nowrap; }
+@media (min-width:1001px) {
+	.site-header .container { display:grid; grid-template-columns:clamp(190px,18vw,300px) minmax(0,1fr) clamp(190px,18vw,300px); align-items:center; gap:0 1rem; width:100%; max-width:none; padding:0; }
+	.site-header .site-logo { grid-area:1 / 1; padding:.4rem 0 .4rem 1rem; }
+	.site-header .site-logo img { width:100%; max-width:260px; }
+	.site-header .header-content { display:contents; }
+	.site-header .header-identity { grid-area:1 / 2; }
+	.site-header .menu-wrapper { grid-area:2 / 1 / 3 / -1; position:relative; width:100%; margin:0; background:var(--color-primary); }
+	.site-header .main-nav > ul { align-items:stretch; justify-content:center; flex-wrap:nowrap; gap:clamp(0rem,1.2vw,1.5rem); }
+	.site-header .main-nav > ul > li { display:flex; align-items:center; }
+	.site-header .main-nav > ul > li > a,
+	.site-header .main-nav > ul > li > .dropdown-toggle { padding:.8rem .7rem; white-space:nowrap; color:var(--color-white); line-height:1.4; }
+	.site-header .main-nav > ul > li > a:focus-visible,
+	.site-header .main-nav > ul > li > .dropdown-toggle:focus-visible { text-decoration-color:var(--color-teal-light); }
+	.site-header .main-nav > ul > li:hover,
+	.site-header .main-nav > ul > li.open { background:var(--color-teal-dark); }
+	.site-header .main-nav .dropdown { background:var(--color-white); border:1px solid var(--color-teal-light); border-radius:0 0 8px 8px; }
+	.site-header .main-nav .dropdown a { color:var(--color-primary); border-radius:0; }
+	.site-header .main-nav .dropdown a:hover,
+	.site-header .main-nav .dropdown a:focus-visible { background:var(--color-teal-light); color:var(--color-primary); }
+	.site-header .main-nav > ul > li.nav-give { background:none; padding-left:.4rem; }
+	.site-header .main-nav > ul > li.nav-give > a { padding:.35rem 1.4rem; border-radius:999px; background:var(--color-teal-light); color:var(--color-primary); }
+	.site-header .main-nav > ul > li.nav-give > a:hover { background:var(--color-white); }
+}
+@media (max-width:1000px) { .main-nav .dropdown-heading { color:var(--color-white); } }
