@@ -13,7 +13,7 @@
 	
 	<meta name="description" content="Online child photo and media consent form for Maranatha Baptist Fellowship.">
 	
-	<link rel="stylesheet" href="../css/styles.css?v=mbf-menu-2">
+	<link rel="stylesheet" href="../css/styles.css?v=mbf-forms-3">
 </head>
 
 <body>
@@ -113,10 +113,10 @@
                 <fieldset><legend>Children covered by this form</legend><div class="form-grid"><label><span>1. Child&rsquo;s full name</span><input type="text" id="child1" maxlength="80" required autocomplete="off"></label><label><span>2. Child&rsquo;s full name</span><input type="text" id="child2" maxlength="80" autocomplete="off"></label><label><span>3. Child&rsquo;s full name</span><input type="text" id="child3" maxlength="80" autocomplete="off"></label><label><span>4. Child&rsquo;s full name</span><input type="text" id="child4" maxlength="80" autocomplete="off"></label><label><span>5. Child&rsquo;s full name</span><input type="text" id="child5" maxlength="80" autocomplete="off"></label><label><span>6. Child&rsquo;s full name</span><input type="text" id="child6" maxlength="80" autocomplete="off"></label></div></fieldset>
                 <fieldset><legend>Parent / Guardian information</legend><div class="form-grid">
                     <label><span>Parent/Guardian full name</span><input type="text" id="parent" maxlength="80" required autocomplete="name"></label>
-                    <label><span>Phone (optional)</span><input type="tel" id="phone" maxlength="30" autocomplete="tel"></label>
-                    <label><span>Email (optional, to get a copy)</span><input type="email" id="email" maxlength="120" autocomplete="email"></label>
-                    <label><span>Other relationship</span><input type="text" id="other" maxlength="60"></label>
-                </div><p class="form-label">Relationship (check one)</p><div class="tick-row"><label class="tick"><input type="radio" name="relationship" value="Mother" required><span>Mother</span></label><label class="tick"><input type="radio" name="relationship" value="Father" required><span>Father</span></label><label class="tick"><input type="radio" name="relationship" value="Legal Guardian" required><span>Legal Guardian</span></label><label class="tick"><input type="radio" name="relationship" value="Foster/Authorized Caregiver" required><span>Foster/Authorized Caregiver</span></label><label class="tick"><input type="radio" name="relationship" value="Other" required><span>Other</span></label></div></fieldset>
+                    <label><span>Phone (optional)</span><input type="tel" id="phone" maxlength="20" autocomplete="tel-national" inputmode="tel" placeholder="(785) 555-1234"></label>
+                    <label class="wide"><span>Email (optional, to get a copy)</span><input type="email" id="email" maxlength="120" autocomplete="email" placeholder="name@example.com"></label>
+                </div><p class="form-label">Relationship (check one)</p><div class="tick-row"><label class="tick"><input type="radio" name="relationship" value="Mother" required><span>Mother</span></label><label class="tick"><input type="radio" name="relationship" value="Father" required><span>Father</span></label><label class="tick"><input type="radio" name="relationship" value="Legal Guardian" required><span>Legal Guardian</span></label><label class="tick"><input type="radio" name="relationship" value="Foster/Authorized Caregiver" required><span>Foster/Authorized Caregiver</span></label><label class="tick"><input type="radio" name="relationship" value="Other" required><span>Other</span></label></div>
+                <div class="form-grid" id="other-wrap" hidden><label><span>Other relationship</span><input type="text" id="other" maxlength="60"></label></div></fieldset>
                 <fieldset><legend>Consent choice &ndash; check one</legend><label class="tick choice"><input type="radio" name="consent" value="yes" required><span><strong>I CONSENT</strong>I authorize MBF to photograph and/or record the child(ren) listed above and to use those images or recordings on the MBF website and in other church communications, including social media, printed materials, newsletters, presentations, and ministry promotional materials.</span></label><label class="tick choice"><input type="radio" name="consent" value="no" required><span><strong>I DO NOT CONSENT</strong>I do not authorize MBF to intentionally publish identifiable photographs or recordings of the child(ren) listed above on MBF's public website, social media, printed promotional materials, or similar public communications.</span></label></fieldset>
                 <fieldset><legend>Important information</legend><ul><li>Consent is voluntary. Participation in MBF worship, ministries, classes, or events is not conditioned on granting photo/media permission.</li><li>MBF will use reasonable efforts to honor a do-not-consent selection for intentionally published, identifiable images. Incidental appearance in wide-angle or crowd photographs at public or large-group church events may not always be avoidable.</li><li>MBF will generally avoid identifying a child by full name or publishing other personal information with an image unless separate permission is obtained.</li><li>Once material is published online or distributed, MBF cannot guarantee that third parties will not copy, share, download, or retain it.</li><li>This permission remains in effect until withdrawn in writing or replaced by a newer consent form. Withdrawal applies to future use; previously printed or distributed material may not be retrievable.</li><li>For foster care, shared custody, guardianship, or other special legal arrangements, the signer confirms they have legal authority to make this media-consent decision.</li></ul></fieldset>
                 <fieldset><legend>Authorization</legend><p>By signing below, I certify that I am the parent, legal guardian, or otherwise legally authorized caregiver for the child(ren) listed above; that I have read and understand this form; and that the consent choice selected accurately reflects my decision.</p>
@@ -210,6 +210,6 @@
 </footer>
 	<script src="../js/main.js"></script>
 	<script src="../js/mbf-forms-config.js"></script>
-	<script src="../js/mbf-photo-consent.js"></script>
+	<script src="../js/mbf-photo-consent.js?v=2"></script>
 </body>
 </html>

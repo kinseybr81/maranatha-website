@@ -3215,3 +3215,4 @@ a.cms-calendar-event-chip {
 /* Readable text: white links on dark boxes, darker small grey text */
 .callout p a, .callout p a:visited { color:var(--color-white); font-weight:700; text-decoration:underline; text-underline-offset:3px; }
 span.optional, .belief-card .belief-card-read-more { color:var(--color-teal-dark); }
+.mbf-form .form-grid label.wide { grid-column:1 / -1; }

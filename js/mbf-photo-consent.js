@@ -43,6 +43,41 @@
 	$("clear-signature").addEventListener("click", clear);
 	clear();
 
+	// Phone: shows as (785) 555-1234 while typing. It is optional, but must be complete if used.
+	const phone = $("phone");
+	phone.addEventListener("input", () => {
+		let digitsBefore = phone.value.slice(0, phone.selectionStart).replace(/\D/g, "").length;
+		let d = phone.value.replace(/\D/g, "");
+		if (d.length > 10 && d[0] === "1") { d = d.slice(1); digitsBefore -= 1; }
+		d = d.slice(0, 10);
+		phone.value = d.length > 6 ? `(${d.slice(0, 3)}) ${d.slice(3, 6)}-${d.slice(6)}`
+			: d.length > 3 ? `(${d.slice(0, 3)}) ${d.slice(3)}`
+			: d ? `(${d}` : "";
+		let caret = 0;
+		for (let seen = 0; caret < phone.value.length && seen < digitsBefore; caret += 1) {
+			if (/\d/.test(phone.value[caret])) seen += 1;
+		}
+		phone.setSelectionRange(caret, caret);
+		phone.setCustomValidity(d && d.length < 10 ? "Enter all 10 digits, including the area code." : "");
+	});
+
+	const email = $("email");
+	email.addEventListener("input", () => {
+		const value = email.value.trim();
+		email.setCustomValidity(value && !/^[^\s@,;]+@[^\s@,;]+\.[A-Za-z]{2,}$/.test(value)
+			? "Enter a full email address, like name@example.com." : "");
+	});
+
+	// "Other relationship" appears only when Other is picked.
+	const showOther = () => {
+		const isOther = form.querySelector('input[name="relationship"]:checked')?.value === "Other";
+		$("other-wrap").hidden = !isOther;
+		$("other").required = isOther;
+		if (!isOther) $("other").value = "";
+	};
+	form.querySelectorAll('input[name="relationship"]').forEach((r) => r.addEventListener("change", showOther));
+	showOther();
+
 	const id = crypto.randomUUID();
 	const picked = (name) => form.querySelector(`input[name="${name}"]:checked`)?.value || "";
 	const fail = (message) => {
